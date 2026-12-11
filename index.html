@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none';" />
+  <title>Para Gaby (mi felices por siempre) ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sky-top: #090d24;
+      --sky-mid: #1b2859;
+      --sky-horizon: #5a3d7a;
+      --twilight-pink: #e87a90;
+      --twilight-gold: #f6b97a;
+      --comet-cyan: #7dd3fc;
+      --red-thread: #ef4444;
+      --glass-bg: rgba(16, 22, 52, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--text-main);
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 45%, var(--sky-horizon) 78%, #b96d83 100%);
+      overflow-x: hidden;
+      position: relative;
+      padding: 24px 16px 60px;
+    }
+
+    /* Estrellas y cometa estilo Your Name */
+    .stars, .stars::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(1.5px 1.5px at 15% 12%, #fff, transparent),
+        radial-gradient(2px 2px at 32% 24%, #bae6fd, transparent),
+        radial-gradient(1.5px 1.5px at 58% 9%, #fff, transparent),
+        radial-gradient(2px 2px at 78% 18%, #fde68a, transparent),
+        radial-gradient(1.5px 1.5px at 88% 34%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 22% 42%, #e0f2fe, transparent),
+        radial-gradient(2px 2px at 66% 38%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 45% 16%, #fbcfe8, transparent);
+      opacity: 0.85;
+      z-index: 0;
+    }
+
+    .comet {
+      position: fixed;
+      top: 7%;
+      right: -10%;
+      width: 260px;
+      height: 3px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.95), rgba(125,211,252,0.6), rgba(232,121,144,0.2), transparent);
+      transform: rotate(-24deg);
+      filter: drop-shadow(0 0 8px #7dd3fc);
+      border-radius: 999px;
+      opacity: 0.85;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .comet::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: -3px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 0 14px 4px #7dd3fc, 0 0 24px 8px #f472b6;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Encabezado romántico */
+    .header-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 26px 22px 22px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(5, 8, 26, 0.45);
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .badge-date {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(232, 122, 144, 0.2);
+      border: 1px solid rgba(246, 185, 122, 0.45);
+      color: #fde68a;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      letter-spacing: 0.4px;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.9rem, 5vw, 2.55rem);
+      font-weight: 700;
+      line-height: 1.15;
+      background: linear-gradient(90deg, #ffffff 0%, #fde68a 50%, #fbcfe8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      max-width: 520px;
+      margin: 0 auto 16px;
+    }
+
+    /* Escena pequeña estilo Your Name: personajes dándose un beso + hilo rojo */
+    .kiss-scene {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px;
+      padding: 10px 20px 12px;
+      margin-top: 4px;
+    }
+
+    .kiss-caption {
+      font-size: 0.78rem;
+      color: #fbcfe8;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      margin-top: 4px;
+    }
+
+    .kiss-date {
+      font-size: 0.72rem;
+      color: #fde68a;
+      opacity: 0.9;
+    }
+
+    /* Indicador de pasos */
+    .stepper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 18px;
+      background: rgba(12, 17, 42, 0.65);
+      border: 1px solid var(--glass-border);
+      padding: 10px 14px;
+      border-radius: 16px;
+    }
+
+    .step-pill {
+      flex: 1;
+      text-align: center;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 7px 6px;
+      border-radius: 10px;
+      color: #94a3b8;
+      transition: all 0.3s ease;
+    }
+
+    .step-pill.active {
+      background: linear-gradient(135deg, #e87a90, #f59e0b);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(232, 122, 144, 0.4);
+    }
+
+    .step-pill.done {
+      background: rgba(125, 211, 252, 0.18);
+      color: #bae6fd;
+    }
+
+    /* Panel principal */
+    .wizard-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 24px 20px;
+      box-shadow: 0 20px 50px rgba(5, 8, 26, 0.5);
+      animation: fadeIn 0.35s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-title {
+      font-size: 1.22rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: #fff;
+    }
+
+    .section-hint {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    /* Tarjetas de opción */
+    .options-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      padding: 16px 18px;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.22s ease;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .option-btn:hover {
+      background: rgba(232, 122, 144, 0.18);
+      border-color: var(--twilight-gold);
+      transform: translateY(-2px);
+    }
+
+    .option-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: #fff;
+    }
+
+    .option-meta {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .tag-chip {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(125, 211, 252, 0.16);
+      color: #7dd3fc;
+      border: 1px solid rgba(125, 211, 252, 0.3);
+    }
+
+    .tag-vip {
+      background: rgba(246, 185, 122, 0.2);
+      color: #fde68a;
+      border-color: rgba(246, 185, 122, 0.45);
+    }
+
+    /* Horarios */
+    .format-group {
+      margin-bottom: 16px;
+    }
+
+    .format-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #fde68a;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .times-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+      gap: 10px;
+    }
+
+    .time-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.96rem;
+      padding: 12px 10px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+    .time-btn:hover {
+      background: linear-gradient(135deg, #e87a90, #f59e0b);
+      border-color: transparent;
+      transform: scale(1.03);
+    }
+
+    /* Botones de navegación atrás */
+    .nav-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .btn-back {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #e2e8f0;
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .btn-back:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+    }
+
+    /* Resumen y antojos */
+    .summary-box {
+      background: rgba(9, 13, 36, 0.65);
+      border: 1px solid rgba(246, 185, 122, 0.35);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.9rem;
+    }
+
+    .summary-row:last-child {
+      border-bottom: none;
+    }
+
+    .summary-key {
+      color: var(--text-muted);
+    }
+
+    .summary-val {
+      font-weight: 700;
+      color: #fff;
+      text-align: right;
+    }
+
+    .cravings-label {
+      display: block;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #fde68a;
+      margin-bottom: 8px;
+    }
+
+    .cravings-input {
+      width: 100%;
+      min-height: 92px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 14px;
+      padding: 12px 14px;
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.92rem;
+      resize: vertical;
+      margin-bottom: 16px;
+    }
+
+    .cravings-input::placeholder {
+      color: #94a3b8;
+    }
+
+    .cravings-input:focus {
+      outline: none;
+      border-color: var(--twilight-gold);
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .btn-whatsapp {
+      width: 100%;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #fff;
+      border: none;
+      border-radius: 16px;
+      padding: 15px 20px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(22, 163, 74, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-whatsapp:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(22, 163, 74, 0.5);
+    }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+  <div class="comet"></div>
+
+  <div class="container">
+    <header class="header-card">
+      <div class="badge-date">✨ Sábado 12 de diciembre • Plan después de las 3:00 p. m.</div>
+      <h1>Hola, Gaby (mi felices por siempre)</h1>
+      <p class="subtitle">
+        Como en <em>Your Name</em>, todos los caminos me llevan a ti. Elige qué película quieres ver, en qué cine y a qué hora, y dime qué antojos te llevo.
+      </p>
+
+      <!-- Ilustración minimalista de pareja dándose un beso + hilo rojo del destino -->
+      <div class="kiss-scene">
+        <svg width="160" height="58" viewBox="0 0 160 58" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Nuestro primer beso">
+          <!-- Destello crepuscular -->
+          <circle cx="80" cy="24" r="20" fill="url(#twilightGlow)" opacity="0.65"/>
+          <!-- Chico (izquierda) -->
+          <circle cx="69" cy="18" r="7.5" fill="#1e293b" stroke="#bae6fd" stroke-width="1.2"/>
+          <path d="M57 48C57 36 62 29 69 29C74 29 77 34 78 48" fill="#1e293b" stroke="#bae6fd" stroke-width="1.2"/>
+          <!-- Chica con listón rojo (derecha) -->
+          <circle cx="87" cy="19" r="7.2" fill="#1e293b" stroke="#fbcfe8" stroke-width="1.2"/>
+          <path d="M93 14C96 12 99 14 97 17" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/>
+          <path d="M79 48C80 34 83 30 88 30C94 30 98 37 98 48" fill="#1e293b" stroke="#fbcfe8" stroke-width="1.2"/>
+          <!-- Corazón pequeño arriba -->
+          <path d="M78 8.5C78 7.1 79.6 6.4 80.5 7.4C81.4 6.4 83 7.1 83 8.5C83 10.2 80.5 11.8 80.5 11.8C80.5 11.8 78 10.2 78 8.5Z" fill="#f43f5e"/>
+          <!-- Hilo rojo del destino -->
+          <path d="M12 46C34 54 52 43 78 44C102 45 124 53 148 44" stroke="#ef4444" stroke-width="1.8" stroke-linecap="round"/>
+          <defs>
+            <radialGradient id="twilightGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(80 24) scale(20)">
+              <stop stop-color="#fde68a"/>
+              <stop offset="0.6" stop-color="#f472b6" stop-opacity="0.45"/>
+              <stop offset="1" stop-color="#f472b6" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+        </svg>
+        <div class="kiss-caption">💫 Nuestro primer beso</div>
+        <div class="kiss-date">20 de octubre de 2026</div>
+      </div>
+    </header>
+
+    <div class="stepper">
+      <div class="step-pill active" id="pill-1">1. Película</div>
+      <div class="step-pill" id="pill-2">2. Cine</div>
+      <div class="step-pill" id="pill-3">3. Horario</div>
+      <div class="step-pill" id="pill-4">4. Antojos</div>
+    </div>
+
+    <main class="wizard-card" id="app"></main>
+  </div>
+
+  <script>
+    const PHONE_NUMBER = "50248583730";
+
+    const MOVIES = [
+      {
+        id: "hunger-games",
+        title: "Los Juegos del Hambre: Amanecer en la Cosecha",
+        badge: "Disponible en VIP y Salas Normales",
+        description: "Acción y drama en Panem • Funciones desde las 15:30 hrs.",
+        cinemas: [
+          {
+            id: "oakland-vip",
+            name: "Cinépolis Oakland Mall VIP",
+            address: "Diagonal 6 13-01 Zona 10, 3er. Nivel",
+            tag: "VIP 2D Subtitulada",
+            isVip: true,
+            schedules: [
+              { format: "VIP 2D Subtitulada", times: ["15:40", "17:05", "19:40", "21:00"] }
+            ]
+          },
+          {
+            id: "oakland-normal",
+            name: "Cinépolis Oakland Mall",
+            address: "Diagonal 6 13-01 Zona 10, 3er. Nivel",
+            tag: "DOB 2D y Sala XE",
+            isVip: false,
+            schedules: [
+              { format: "DOB 2D", times: ["19:00"] },
+              { format: "DOB 2D XE", times: ["21:00"] }
+            ]
+          },
+          {
+            id: "miraflores",
+            name: "Cinépolis Galerías Miraflores",
+            address: "21 Avenida 4-32 Zona 11, 2do. Nivel",
+            tag: "DOB 2D",
+            isVip: false,
+            schedules: [
+              { format: "DOB 2D", times: ["15:30", "16:20", "17:10", "19:10", "20:00", "20:40"] }
+            ]
+          }
+        ]
+      },
+      {
+        id: "titere",
+        title: "Títere Siniestro",
+        badge: "Salas Tradicionales",
+        description: "Suspenso y terror • Funciones nocturnas.",
+        cinemas: [
+          {
+            id: "miraflores",
+            name: "Cinépolis Galerías Miraflores",
+            address: "21 Avenida 4-32 Zona 11, 2do. Nivel",
+            tag: "2D",
+            isVip: false,
+            schedules: [
+              { format: "2D", times: ["18:45", "21:10"] }
+            ]
+          },
+          {
+            id: "oakland-normal",
+            name: "Cinépolis Oakland Mall",
+            address: "Diagonal 6 13-01 Zona 10, 3er. Nivel",
+            tag: "2D",
+            isVip: false,
+            schedules: [
+              { format: "2D", times: ["21:30"] }
+            ]
+          }
+        ]
+      },
+      {
+        id: "ebenezer",
+        title: "Ebenezer: Los Fantasmas de la Navidad",
+        badge: "Salas Tradicionales",
+        description: "Clásico navideño • Funciones vespertinas y nocturnas.",
+        cinemas: [
+          {
+            id: "miraflores",
+            name: "Cinépolis Galerías Miraflores",
+            address: "21 Avenida 4-32 Zona 11, 2do. Nivel",
+            tag: "DOB 2D",
+            isVip: false,
+            schedules: [
+              { format: "DOB 2D", times: ["15:10", "17:55", "20:55"] }
+            ]
+          },
+          {
+            id: "oakland-normal",
+            name: "Cinépolis Oakland Mall",
+            address: "Diagonal 6 13-01 Zona 10, 3er. Nivel",
+            tag: "DOB 2D",
+            isVip: false,
+            schedules: [
+              { format: "DOB 2D", times: ["16:35", "19:35"] }
+            ]
+          }
+        ]
+      }
+    ];
+
+    let state = {
+      step: 1,
+      movie: null,
+      cinema: null,
+      format: null,
+      time: null,
+      cravings: ""
+    };
+
+    function updateStepper() {
+      for (let i = 1; i <= 4; i++) {
+        const pill = document.getElementById(`pill-${i}`);
+        pill.classList.remove("active", "done");
+        if (i === state.step) pill.classList.add("active");
+        else if (i < state.step) pill.classList.add("done");
+      }
+    }
+
+    function selectMovie(movieId) {
+      state.movie = MOVIES.find(m => m.id === movieId);
+      state.cinema = null;
+      state.format = null;
+      state.time = null;
+      state.step = 2;
+      render();
+    }
+
+    function selectCinema(cinemaId) {
+      state.cinema = state.movie.cinemas.find(c => c.id === cinemaId);
+      state.format = null;
+      state.time = null;
+      state.step = 3;
+      render();
+    }
+
+    function selectTime(format, time) {
+      state.format = format;
+      state.time = time;
+      state.step = 4;
+      render();
+    }
+
+    function goToStep(stepNumber) {
+      state.step = stepNumber;
+      render();
+    }
+
+    function sendWhatsApp() {
+      const cravingsInput = document.getElementById("cravings-text");
+      const cravingsText = cravingsInput ? cravingsInput.value.trim() : "";
+      const antojos = cravingsText ? cravingsText : "Sorpréndeme tú / lo que tú quieras 💕";
+
+      const message =
+        `¡Hola mi amor! ✨ Ya elegí nuestro plan para este sábado 12 de diciembre:\n\n` +
+        `🎬 *Película:* ${state.movie.title}\n` +
+        `📍 *Cine:* ${state.cinema.name}\n` +
+        `🕒 *Horario:* ${state.time} hrs (${state.format})\n` +
+        `🍿 *Mis antojos:* ${antojos}\n\n` +
+        `¡Nos vemos ahí! ❤️`;
+
+      const url = `https://wa.me/${PHONE_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    function render() {
+      updateStepper();
+      const app = document.getElementById("app");
+
+      if (state.step === 1) {
+        app.innerHTML = `
+          <h2 class="section-title">Paso 1: Elige la película</h2>
+          <p class="section-hint">Selecciona cuál te emociona más ver este sábado 12 de diciembre:</p>
+          <div class="options-grid">
+            ${MOVIES.map(movie => `
+              <button class="option-btn" onclick="selectMovie('${movie.id}')">
+                <div>
+                  <div class="option-title">🎬 ${movie.title}</div>
+                  <div class="option-meta">${movie.description}</div>
+                  <span class="tag-chip ${movie.id === 'hunger-games' ? 'tag-vip' : ''}">${movie.badge}</span>
+                </div>
+                <span style="font-size:1.3rem;">→</span>
+              </button>
+            `).join("")}
+          </div>
+        `;
+        return;
+      }
+
+      if (state.step === 2) {
+        app.innerHTML = `
+          <h2 class="section-title">Paso 2: ¿A qué cine vamos?</h2>
+          <p class="section-hint">Cines disponibles para <strong>${state.movie.title}</strong>:</p>
+          <div class="options-grid">
+            ${state.movie.cinemas.map(cinema => `
+              <button class="option-btn" onclick="selectCinema('${cinema.id}')">
+                <div>
+                  <div class="option-title">📍 ${cinema.name}</div>
+                  <div class="option-meta">${cinema.address}</div>
+                  <span class="tag-chip ${cinema.isVip ? 'tag-vip' : ''}">${cinema.tag}</span>
+                </div>
+                <span style="font-size:1.3rem;">→</span>
+              </button>
+            `).join("")}
+          </div>
+          <div class="nav-actions">
+            <button class="btn-back" onclick="goToStep(1)">← Elegir otra película</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.step === 3) {
+        app.innerHTML = `
+          <h2 class="section-title">Paso 3: Elige el horario</h2>
+          <p class="section-hint">Funciones después de las 3:00 p. m. en <strong>${state.cinema.name}</strong> para <strong>${state.movie.title}</strong>:</p>
+          ${state.cinema.schedules.map(group => `
+            <div class="format-group">
+              <div class="format-label">🎟️ Formato: ${group.format}</div>
+              <div class="times-grid">
+                ${group.times.map(t => `
+                  <button class="time-btn" onclick="selectTime('${group.format}', '${t}')">${t} hrs</button>
+                `).join("")}
+              </div>
+            </div>
+          `).join("")}
+          <div class="nav-actions">
+            <button class="btn-back" onclick="goToStep(2)">← Cambiar de cine</button>
+            <button class="btn-back" onclick="goToStep(1)">↺ Elegir otra película</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.step === 4) {
+        app.innerHTML = `
+          <h2 class="section-title">Paso 4: ¿Qué antojos deseas? 🍿</h2>
+          <p class="section-hint">Revisa tu selección y cuéntame qué quieres comer o tomar durante la película:</p>
+
+          <div class="summary-box">
+            <div class="summary-row">
+              <span class="summary-key">Película</span>
+              <span class="summary-val">${state.movie.title}</span>
+            </div>
+            <div class="summary-row">
+              <span class="summary-key">Cine</span>
+              <span class="summary-val">${state.cinema.name}</span>
+            </div>
+            <div class="summary-row">
+              <span class="summary-key">Horario y sala</span>
+              <span class="summary-val">${state.time} hrs • ${state.format}</span>
+            </div>
+          </div>
+
+          <label class="cravings-label" for="cravings-text">¿Qué antojos deseas? (poporopos, dulces, bebidas, nachos...)</label>
+          <textarea
+            id="cravings-text"
+            class="cravings-input"
+            placeholder="Ejemplo: Poporopos acaramelados o mixtos, una bebida fría, chocolates..."
+          >${state.cravings}</textarea>
+
+          <button class="btn-whatsapp" onclick="sendWhatsApp()">
+            💌 Confirmar y enviárselo a mi amor por WhatsApp
+          </button>
+
+          <div class="nav-actions">
+            <button class="btn-back" onclick="goToStep(3)">← Cambiar horario</button>
+            <button class="btn-back" onclick="goToStep(2)">← Cambiar cine</button>
+            <button class="btn-back" onclick="goToStep(1)">↺ Cambiar película</button>
+          </div>
+        `;
+      }
+    }
+
+    render();
+  </script>
+</body>
+</html>

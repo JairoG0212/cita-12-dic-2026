@@ -654,15 +654,15 @@
     function sendWhatsApp() {
       const cravingsInput = document.getElementById("cravings-text");
       const cravingsText = cravingsInput ? cravingsInput.value.trim() : "";
-      const antojos = cravingsText ? cravingsText : "Sorpréndeme tú / lo que tú quieras 💕";
+      const antojos = cravingsText ? cravingsText : "Sorpréndeme tú / lo que tú quieras \u{1F495}";
 
       const message =
-        `¡Hola Morchi (rogelio)! ✨ Ya elegí nuestro plan para este sábado 12 de diciembre:\n\n` +
-        `🎬 *Película:* ${state.movie.title} (${state.movie.duration})\n` +
-        `📍 *Cine:* ${state.cinema.name}\n` +
-        `🕒 *Horario:* ${state.time} hrs (${state.format})\n` +
-        `🍿 *Mis antojos:* ${antojos}\n\n` +
-        `¡Nos vemos en nuestro lugar especial! ❤️`;
+        `\u{2728} ¡Hola Morchi (rogelio)! Ya elegí nuestro plan para este sábado 12 de diciembre:\n\n` +
+        `\u{1F3AC} *Película:* ${state.movie.title} (${state.movie.duration})\n` +
+        `\u{1F4CD} *Cine:* ${state.cinema.name}\n` +
+        `\u{1F552} *Horario:* ${state.time} hrs (${state.format})\n` +
+        `\u{1F37F} *Mis antojos:* ${antojos}\n\n` +
+        `Te espero en mi casita para que pases por mí \u{2764}\u{FE0F}`;
 
       const url = `https://wa.me/${PHONE_NUMBER}?text=${encodeURIComponent(message)}`;
       window.open(url, "_blank", "noopener,noreferrer");

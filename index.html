@@ -16,8 +16,7 @@
       --twilight-pink: #e87a90;
       --twilight-gold: #f6b97a;
       --comet-cyan: #7dd3fc;
-      --red-thread: #ef4444;
-      --glass-bg: rgba(16, 22, 52, 0.72);
+      --glass-bg: rgba(16, 22, 52, 0.74);
       --glass-border: rgba(255, 255, 255, 0.16);
       --text-main: #f8fafc;
       --text-muted: #cbd5e1;
@@ -39,7 +38,6 @@
       padding: 24px 16px 60px;
     }
 
-    /* Estrellas y cometa estilo Your Name */
     .stars, .stars::after {
       content: "";
       position: fixed;
@@ -92,7 +90,6 @@
       z-index: 2;
     }
 
-    /* Encabezado romántico */
     .header-card {
       background: var(--glass-bg);
       backdrop-filter: blur(14px);
@@ -103,8 +100,6 @@
       text-align: center;
       box-shadow: 0 20px 50px rgba(5, 8, 26, 0.45);
       margin-bottom: 20px;
-      position: relative;
-      overflow: hidden;
     }
 
     .badge-date {
@@ -134,40 +129,45 @@
     }
 
     .subtitle {
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       color: var(--text-muted);
       line-height: 1.5;
-      max-width: 520px;
+      max-width: 540px;
       margin: 0 auto 16px;
     }
 
-    /* Escena pequeña estilo Your Name: personajes dándose un beso + hilo rojo */
-    .kiss-scene {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
+    .dedication-box {
       background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(246, 185, 122, 0.35);
       border-radius: 18px;
-      padding: 10px 20px 12px;
+      padding: 12px 16px;
       margin-top: 4px;
+      text-align: center;
     }
 
-    .kiss-caption {
-      font-size: 0.78rem;
-      color: #fbcfe8;
-      font-weight: 600;
-      letter-spacing: 0.3px;
-      margin-top: 4px;
+    .kiss-inline-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 6px;
     }
 
-    .kiss-date {
-      font-size: 0.72rem;
+    .dedication-title {
+      font-size: 0.86rem;
+      font-weight: 700;
       color: #fde68a;
-      opacity: 0.9;
+      letter-spacing: 0.2px;
     }
 
-    /* Indicador de pasos */
+    .dedication-text {
+      font-size: 0.84rem;
+      color: #fbcfe8;
+      line-height: 1.45;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
     .stepper {
       display: flex;
       justify-content: space-between;
@@ -202,7 +202,6 @@
       color: #bae6fd;
     }
 
-    /* Panel principal */
     .wizard-card {
       background: var(--glass-bg);
       backdrop-filter: blur(16px);
@@ -232,7 +231,6 @@
       margin-bottom: 18px;
     }
 
-    /* Tarjetas de opción */
     .options-grid {
       display: grid;
       gap: 12px;
@@ -263,19 +261,25 @@
     .option-title {
       font-size: 1.02rem;
       font-weight: 700;
-      margin-bottom: 4px;
+      margin-bottom: 5px;
       color: #fff;
     }
 
     .option-meta {
       font-size: 0.82rem;
       color: var(--text-muted);
-      line-height: 1.4;
+      line-height: 1.45;
+    }
+
+    .chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
     }
 
     .tag-chip {
       display: inline-block;
-      margin-top: 6px;
       font-size: 0.72rem;
       font-weight: 600;
       padding: 3px 9px;
@@ -285,13 +289,18 @@
       border: 1px solid rgba(125, 211, 252, 0.3);
     }
 
+    .tag-time {
+      background: rgba(232, 122, 144, 0.2);
+      color: #fbcfe8;
+      border-color: rgba(232, 122, 144, 0.45);
+    }
+
     .tag-vip {
       background: rgba(246, 185, 122, 0.2);
       color: #fde68a;
       border-color: rgba(246, 185, 122, 0.45);
     }
 
-    /* Horarios */
     .format-group {
       margin-bottom: 16px;
     }
@@ -330,7 +339,6 @@
       transform: scale(1.03);
     }
 
-    /* Botones de navegación atrás */
     .nav-actions {
       display: flex;
       flex-wrap: wrap;
@@ -357,7 +365,6 @@
       color: #fff;
     }
 
-    /* Resumen y antojos */
     .summary-box {
       background: rgba(9, 13, 36, 0.65);
       border: 1px solid rgba(246, 185, 122, 0.35);
@@ -447,38 +454,36 @@
 
   <div class="container">
     <header class="header-card">
-      <div class="badge-date">✨ Sábado 12 de diciembre • Plan después de las 3:00 p. m.</div>
+      <div class="badge-date">✨ Sábado 12 de diciembre • Funciones después de las 3:00 p. m.</div>
       <h1>Hola, Gaby (mi felices por siempre)</h1>
       <p class="subtitle">
-        Como en <em>Your Name</em>, todos los caminos me llevan a ti. Elige qué película quieres ver, en qué cine y a qué hora, y dime qué antojos te llevo.
+        Elige la película que más te guste, luego el cine y después el horario que mejor te acomode. Si algún horario o cine no te convence, puedes regresar cuando quieras.
       </p>
 
-      <!-- Ilustración minimalista de pareja dándose un beso + hilo rojo del destino -->
-      <div class="kiss-scene">
-        <svg width="160" height="58" viewBox="0 0 160 58" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Nuestro primer beso">
-          <!-- Destello crepuscular -->
-          <circle cx="80" cy="24" r="20" fill="url(#twilightGlow)" opacity="0.65"/>
-          <!-- Chico (izquierda) -->
-          <circle cx="69" cy="18" r="7.5" fill="#1e293b" stroke="#bae6fd" stroke-width="1.2"/>
-          <path d="M57 48C57 36 62 29 69 29C74 29 77 34 78 48" fill="#1e293b" stroke="#bae6fd" stroke-width="1.2"/>
-          <!-- Chica con listón rojo (derecha) -->
-          <circle cx="87" cy="19" r="7.2" fill="#1e293b" stroke="#fbcfe8" stroke-width="1.2"/>
-          <path d="M93 14C96 12 99 14 97 17" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/>
-          <path d="M79 48C80 34 83 30 88 30C94 30 98 37 98 48" fill="#1e293b" stroke="#fbcfe8" stroke-width="1.2"/>
-          <!-- Corazón pequeño arriba -->
-          <path d="M78 8.5C78 7.1 79.6 6.4 80.5 7.4C81.4 6.4 83 7.1 83 8.5C83 10.2 80.5 11.8 80.5 11.8C80.5 11.8 78 10.2 78 8.5Z" fill="#f43f5e"/>
-          <!-- Hilo rojo del destino -->
-          <path d="M12 46C34 54 52 43 78 44C102 45 124 53 148 44" stroke="#ef4444" stroke-width="1.8" stroke-linecap="round"/>
-          <defs>
-            <radialGradient id="twilightGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(80 24) scale(20)">
-              <stop stop-color="#fde68a"/>
-              <stop offset="0.6" stop-color="#f472b6" stop-opacity="0.45"/>
-              <stop offset="1" stop-color="#f472b6" stop-opacity="0"/>
-            </radialGradient>
-          </defs>
-        </svg>
-        <div class="kiss-caption">💫 Nuestro primer beso</div>
-        <div class="kiss-date">20 de octubre de 2026</div>
+      <div class="dedication-box">
+        <div class="kiss-inline-wrap">
+          <svg width="78" height="32" viewBox="0 0 160 58" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Nuestro primer beso en el cine">
+            <circle cx="80" cy="24" r="20" fill="url(#twilightGlowSmall)" opacity="0.7"/>
+            <circle cx="69" cy="18" r="7.5" fill="#1e293b" stroke="#bae6fd" stroke-width="1.4"/>
+            <path d="M57 48C57 36 62 29 69 29C74 29 77 34 78 48" fill="#1e293b" stroke="#bae6fd" stroke-width="1.4"/>
+            <circle cx="87" cy="19" r="7.2" fill="#1e293b" stroke="#fbcfe8" stroke-width="1.4"/>
+            <path d="M93 14C96 12 99 14 97 17" stroke="#ef4444" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M79 48C80 34 83 30 88 30C94 30 98 37 98 48" fill="#1e293b" stroke="#fbcfe8" stroke-width="1.4"/>
+            <path d="M78 8.5C78 7.1 79.6 6.4 80.5 7.4C81.4 6.4 83 7.1 83 8.5C83 10.2 80.5 11.8 80.5 11.8C80.5 11.8 78 10.2 78 8.5Z" fill="#f43f5e"/>
+            <path d="M12 46C34 54 52 43 78 44C102 45 124 53 148 44" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/>
+            <defs>
+              <radialGradient id="twilightGlowSmall" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(80 24) scale(20)">
+                <stop stop-color="#fde68a"/>
+                <stop offset="0.6" stop-color="#f472b6" stop-opacity="0.45"/>
+                <stop offset="1" stop-color="#f472b6" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+          </svg>
+          <span class="dedication-title">🎬 Nuestro lugar especial • 20 de octubre de 2026</span>
+        </div>
+        <p class="dedication-text">
+          Nuestro primer beso fue viendo <em>Your Name</em>, y desde entonces el cine se volvió nuestro lugar favorito: donde el tiempo se detiene entre luces tenues y cada función contigo se siente mágica.
+        </p>
       </div>
     </header>
 
@@ -499,8 +504,10 @@
       {
         id: "hunger-games",
         title: "Los Juegos del Hambre: Amanecer en la Cosecha",
-        badge: "Disponible en VIP y Salas Normales",
-        description: "Acción y drama en Panem • Funciones desde las 15:30 hrs.",
+        duration: "2:38 Horas",
+        earliestTime: "15:30 hrs",
+        badge: "VIP y Salas Normales",
+        description: "Disponible en Oakland Mall VIP, Oakland Mall y Galerías Miraflores.",
         cinemas: [
           {
             id: "oakland-vip",
@@ -538,8 +545,10 @@
       {
         id: "titere",
         title: "Títere Siniestro",
+        duration: "1:27 Horas",
+        earliestTime: "18:45 hrs",
         badge: "Salas Tradicionales",
-        description: "Suspenso y terror • Funciones nocturnas.",
+        description: "Disponible en Galerías Miraflores y Oakland Mall.",
         cinemas: [
           {
             id: "miraflores",
@@ -566,8 +575,10 @@
       {
         id: "ebenezer",
         title: "Ebenezer: Los Fantasmas de la Navidad",
+        duration: "1:56 Horas",
+        earliestTime: "15:10 hrs",
         badge: "Salas Tradicionales",
-        description: "Clásico navideño • Funciones vespertinas y nocturnas.",
+        description: "Disponible en Galerías Miraflores y Oakland Mall.",
         cinemas: [
           {
             id: "miraflores",
@@ -646,12 +657,12 @@
       const antojos = cravingsText ? cravingsText : "Sorpréndeme tú / lo que tú quieras 💕";
 
       const message =
-        `¡Hola mi amor! ✨ Ya elegí nuestro plan para este sábado 12 de diciembre:\n\n` +
-        `🎬 *Película:* ${state.movie.title}\n` +
+        `¡Hola Morchi (rogelio)! ✨ Ya elegí nuestro plan para este sábado 12 de diciembre:\n\n` +
+        `🎬 *Película:* ${state.movie.title} (${state.movie.duration})\n` +
         `📍 *Cine:* ${state.cinema.name}\n` +
         `🕒 *Horario:* ${state.time} hrs (${state.format})\n` +
         `🍿 *Mis antojos:* ${antojos}\n\n` +
-        `¡Nos vemos ahí! ❤️`;
+        `¡Nos vemos en nuestro lugar especial! ❤️`;
 
       const url = `https://wa.me/${PHONE_NUMBER}?text=${encodeURIComponent(message)}`;
       window.open(url, "_blank", "noopener,noreferrer");
@@ -664,14 +675,18 @@
       if (state.step === 1) {
         app.innerHTML = `
           <h2 class="section-title">Paso 1: Elige la película</h2>
-          <p class="section-hint">Selecciona cuál te emociona más ver este sábado 12 de diciembre:</p>
+          <p class="section-hint">Revisa duración y primera función disponible después de las 3:00 p. m.:</p>
           <div class="options-grid">
             ${MOVIES.map(movie => `
               <button class="option-btn" onclick="selectMovie('${movie.id}')">
                 <div>
                   <div class="option-title">🎬 ${movie.title}</div>
                   <div class="option-meta">${movie.description}</div>
-                  <span class="tag-chip ${movie.id === 'hunger-games' ? 'tag-vip' : ''}">${movie.badge}</span>
+                  <div class="chips-row">
+                    <span class="tag-chip tag-vip">⏱️ Duración: ${movie.duration}</span>
+                    <span class="tag-chip tag-time">🕒 Funciones desde las ${movie.earliestTime}</span>
+                    <span class="tag-chip">${movie.badge}</span>
+                  </div>
                 </div>
                 <span style="font-size:1.3rem;">→</span>
               </button>
@@ -684,14 +699,16 @@
       if (state.step === 2) {
         app.innerHTML = `
           <h2 class="section-title">Paso 2: ¿A qué cine vamos?</h2>
-          <p class="section-hint">Cines disponibles para <strong>${state.movie.title}</strong>:</p>
+          <p class="section-hint">Cines disponibles para <strong>${state.movie.title}</strong> (${state.movie.duration}):</p>
           <div class="options-grid">
             ${state.movie.cinemas.map(cinema => `
               <button class="option-btn" onclick="selectCinema('${cinema.id}')">
                 <div>
                   <div class="option-title">📍 ${cinema.name}</div>
                   <div class="option-meta">${cinema.address}</div>
-                  <span class="tag-chip ${cinema.isVip ? 'tag-vip' : ''}">${cinema.tag}</span>
+                  <div class="chips-row">
+                    <span class="tag-chip ${cinema.isVip ? 'tag-vip' : ''}">${cinema.tag}</span>
+                  </div>
                 </div>
                 <span style="font-size:1.3rem;">→</span>
               </button>
@@ -707,7 +724,7 @@
       if (state.step === 3) {
         app.innerHTML = `
           <h2 class="section-title">Paso 3: Elige el horario</h2>
-          <p class="section-hint">Funciones después de las 3:00 p. m. en <strong>${state.cinema.name}</strong> para <strong>${state.movie.title}</strong>:</p>
+          <p class="section-hint">Funciones después de las 3:00 p. m. en <strong>${state.cinema.name}</strong> para <strong>${state.movie.title}</strong> (${state.movie.duration}):</p>
           ${state.cinema.schedules.map(group => `
             <div class="format-group">
               <div class="format-label">🎟️ Formato: ${group.format}</div>
@@ -737,6 +754,10 @@
               <span class="summary-val">${state.movie.title}</span>
             </div>
             <div class="summary-row">
+              <span class="summary-key">Duración</span>
+              <span class="summary-val">${state.movie.duration}</span>
+            </div>
+            <div class="summary-row">
               <span class="summary-key">Cine</span>
               <span class="summary-val">${state.cinema.name}</span>
             </div>
@@ -754,7 +775,7 @@
           >${state.cravings}</textarea>
 
           <button class="btn-whatsapp" onclick="sendWhatsApp()">
-            💌 Confirmar y enviárselo a mi amor por WhatsApp
+            💌 Confirmar y enviárselo a Morchi(rogelio)
           </button>
 
           <div class="nav-actions">
